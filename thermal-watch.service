@@ -1,0 +1,12 @@
+[Unit]
+Description=Thermal logger and anomaly alerts
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/thermal-logger.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
