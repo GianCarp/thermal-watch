@@ -4,6 +4,12 @@ Thermal logger with notification system for Linux desktops with an AIO liquid
 cooler. Samples key temperatures on a timer, appends them to a daily CSV. Fires
 a desktop notification the moment the numbers look like a cooling failure.
 
+**Hardware notes:** written against an AMD system (k10temp) with an NZXT Kraken
+2023 (kraken2023-hid kernel driver) on a Gigabyte board (gigabyte_wmi). The jq
+selectors in thermal-logger.sh match sensor chips by name prefix, so other
+hardware will need those selectors adjusted - run `sensors -j` to see your chip
+names.
+
 ## Motivation
 
 This project was written as a result of an AIO that had an out of box failure
@@ -159,10 +165,3 @@ Example - sample every 60s with a stricter gap:
 Environment=THERMAL_INTERVAL=60
 Environment=THERMAL_GAP_LIMIT=35
 ```
-
-## Hardware notes
-
-Written against an AMD system (k10temp) with an NZXT Kraken 2023 (kraken2023-hid
-kernel driver) on a Gigabyte board (gigabyte_wmi). The jq selectors in
-thermal-logger.sh match sensor chips by name prefix, so other hardware will need
-those selectors adjusted - run `sensors -j` to see your chip names.
